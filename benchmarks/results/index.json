@@ -1,0 +1,807 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-23T07:06:28+00:00",
+  "rules": [
+    "跑几次就写几次，不挑最好的一次。",
+    "FAIL 就是 FAIL；provider 没返回的字段记 null（N/A），不算 0。",
+    "task_source：fixture 是自造的小仓库任务，synthetic 是不调模型的合成会话，real 是真实仓库的任务。",
+    "deterministic 为 true 的结果不调模型，任何机器上重跑都应该一样。",
+    "花费按 DeepSeek 官方价目估算（见每份结果的 cost.price_source），按调用时刻区分高峰价。",
+    "dirty 为 true 表示跑的时候有未提交的改动，结果对不上 commit。"
+  ],
+  "benchmarks": [
+    {
+      "id": "tool-context",
+      "group": "工具调用",
+      "title": "工具定义占多少上下文",
+      "task_source": "synthetic",
+      "task_set": null,
+      "task_set_sha256": null,
+      "task_count": 8,
+      "deterministic": true,
+      "results": [
+        {
+          "file": "tool-context/0.1.0-8afae8a-native.json",
+          "variant": "native",
+          "pico_version": "0.1.0",
+          "commit": "8afae8ae809222f3ee79d62ba54c9b04294227f7",
+          "dirty": false,
+          "agent": "pico",
+          "model": null,
+          "model_version": null,
+          "response_models": null,
+          "thinking": null,
+          "tool_protocol": "native",
+          "date": "2026-11-21T04:04:04+00:00",
+          "repeat": 1,
+          "command": "uv run python scripts/run_tool_scaling.py --provider deepseek --model deepseek-flash --tool-protocol native --repeat 3 --context-only",
+          "headline": {
+            "metric": "tool_context_chars_reduction",
+            "value": 0.9395,
+            "detail": "300 external tools: 66559 -> 4024 chars"
+          },
+          "cost_usd": null,
+          "model_calls": null
+        },
+        {
+          "file": "tool-context/0.2.0-6cf0736-native.json",
+          "variant": "native",
+          "pico_version": "0.2.0",
+          "commit": "6cf0736f417924af8d762dd315d83a593b189487",
+          "dirty": false,
+          "agent": "pico",
+          "model": null,
+          "model_version": null,
+          "response_models": null,
+          "thinking": null,
+          "tool_protocol": "native",
+          "date": "2026-11-21T14:17:34+00:00",
+          "repeat": 1,
+          "command": "uv run python scripts/run_tool_scaling.py --provider deepseek --model deepseek-flash --tool-protocol native --repeat 3 --context-only",
+          "headline": {
+            "metric": "tool_context_chars_reduction",
+            "value": 0.9395,
+            "detail": "300 external tools: 66559 -> 4024 chars"
+          },
+          "cost_usd": null,
+          "model_calls": null
+        }
+      ]
+    },
+    {
+      "id": "tool-selection",
+      "group": "工具调用",
+      "title": "工具多了还选得对吗",
+      "task_source": "fixture",
+      "task_set": null,
+      "task_set_sha256": null,
+      "task_count": 7,
+      "deterministic": false,
+      "results": [
+        {
+          "file": "tool-selection/0.1.0-8afae8a-native.json",
+          "variant": "native",
+          "pico_version": "0.1.0",
+          "commit": "8afae8ae809222f3ee79d62ba54c9b04294227f7",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": "native",
+          "date": "2026-11-21T04:14:16+00:00",
+          "repeat": 3,
+          "command": "uv run python scripts/run_tool_scaling.py --provider deepseek --model deepseek-flash --tool-protocol native --repeat 3",
+          "headline": {
+            "metric": "deferred_selection_accuracy",
+            "value": 1.0,
+            "detail": "deferred 84/84, all 84/84"
+          },
+          "cost_usd": 0.161983,
+          "model_calls": 476
+        },
+        {
+          "file": "tool-selection/0.2.0-6cf0736-native.json",
+          "variant": "native",
+          "pico_version": "0.2.0",
+          "commit": "6cf0736f417924af8d762dd315d83a593b189487",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": "native",
+          "date": "2026-11-21T14:27:16+00:00",
+          "repeat": 3,
+          "command": "uv run python scripts/run_tool_scaling.py --provider deepseek --model deepseek-flash --tool-protocol native --repeat 3",
+          "headline": {
+            "metric": "deferred_selection_accuracy",
+            "value": 1.0,
+            "detail": "deferred 84/84, all 84/84"
+          },
+          "cost_usd": 0.161892,
+          "model_calls": 477
+        }
+      ]
+    },
+    {
+      "id": "coding-tasks",
+      "group": "能不能把活干完",
+      "title": "10 道小修改任务",
+      "task_source": "fixture",
+      "task_set": "benchmarks/real_tasks.json",
+      "task_set_sha256": "000a29a43a55b5e16307dec07a6d360af9f761656ec5903753304876d1df733c",
+      "task_count": 10,
+      "deterministic": false,
+      "results": [
+        {
+          "file": "coding-tasks/0.1.0-8afae8a-text.json",
+          "variant": "text",
+          "pico_version": "0.1.0",
+          "commit": "8afae8ae809222f3ee79d62ba54c9b04294227f7",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": "text",
+          "date": "2026-11-21T03:42:59+00:00",
+          "repeat": 3,
+          "command": "uv run python scripts/run_real_eval.py --provider deepseek --model deepseek-flash --benchmark benchmarks/real_tasks.json --tool-protocol text --repeat 3",
+          "headline": {
+            "metric": "pass@1",
+            "value": 1.0,
+            "detail": "30/30 runs passed"
+          },
+          "cost_usd": 0.017597,
+          "model_calls": 155
+        },
+        {
+          "file": "coding-tasks/0.1.0-8afae8a-native.json",
+          "variant": "native",
+          "pico_version": "0.1.0",
+          "commit": "8afae8ae809222f3ee79d62ba54c9b04294227f7",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": "native",
+          "date": "2026-11-21T03:46:14+00:00",
+          "repeat": 3,
+          "command": "uv run python scripts/run_real_eval.py --provider deepseek --model deepseek-flash --benchmark benchmarks/real_tasks.json --tool-protocol native --repeat 3",
+          "headline": {
+            "metric": "pass@1",
+            "value": 1.0,
+            "detail": "30/30 runs passed"
+          },
+          "cost_usd": 0.025223,
+          "model_calls": 167
+        },
+        {
+          "file": "coding-tasks/0.1.0-8afae8a-mini-swe-agent.json",
+          "variant": "mini-swe-agent",
+          "pico_version": "0.1.0",
+          "commit": "8afae8ae809222f3ee79d62ba54c9b04294227f7",
+          "dirty": false,
+          "agent": "mini-swe-agent",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": null,
+          "date": "2026-11-21T03:58:28+00:00",
+          "repeat": 3,
+          "command": "uv run --python 3.12 --project ~/code/mini-swe-agent --with fastapi --with orjson python scripts/run_mini_baseline.py --benchmark benchmarks/real_tasks.json --model deepseek-flash --repeat 3",
+          "headline": {
+            "metric": "pass@1",
+            "value": 0.9,
+            "detail": "27/30 runs passed"
+          },
+          "cost_usd": 0.0211,
+          "model_calls": 189
+        },
+        {
+          "file": "coding-tasks/0.1.0-da9bb0a-text.json",
+          "variant": "text",
+          "pico_version": "0.1.0",
+          "commit": "da9bb0af3a123a29c58281114113c94cb556aa4c",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": "text",
+          "date": "2026-11-21T04:27:04+00:00",
+          "repeat": 3,
+          "command": "uv run python scripts/run_real_eval.py --provider deepseek --model deepseek-flash --benchmark benchmarks/real_tasks.json --tool-protocol text --repeat 3",
+          "headline": {
+            "metric": "pass@1",
+            "value": 1.0,
+            "detail": "30/30 runs passed"
+          },
+          "cost_usd": 0.017758,
+          "model_calls": 156
+        },
+        {
+          "file": "coding-tasks/0.1.0-da9bb0a-native.json",
+          "variant": "native",
+          "pico_version": "0.1.0",
+          "commit": "da9bb0af3a123a29c58281114113c94cb556aa4c",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": "native",
+          "date": "2026-11-21T04:30:45+00:00",
+          "repeat": 3,
+          "command": "uv run python scripts/run_real_eval.py --provider deepseek --model deepseek-flash --benchmark benchmarks/real_tasks.json --tool-protocol native --repeat 3",
+          "headline": {
+            "metric": "pass@1",
+            "value": 1.0,
+            "detail": "30/30 runs passed"
+          },
+          "cost_usd": 0.025022,
+          "model_calls": 166
+        },
+        {
+          "file": "coding-tasks/0.2.0-6cf0736-text.json",
+          "variant": "text",
+          "pico_version": "0.2.0",
+          "commit": "6cf0736f417924af8d762dd315d83a593b189487",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": "text",
+          "date": "2026-11-21T13:47:39+00:00",
+          "repeat": 3,
+          "command": "uv run python scripts/run_real_eval.py --provider deepseek --model deepseek-flash --benchmark benchmarks/real_tasks.json --tool-protocol text --repeat 3",
+          "headline": {
+            "metric": "pass@1",
+            "value": 1.0,
+            "detail": "30/30 runs passed"
+          },
+          "cost_usd": 0.017674,
+          "model_calls": 155
+        },
+        {
+          "file": "coding-tasks/0.2.0-6cf0736-native.json",
+          "variant": "native",
+          "pico_version": "0.2.0",
+          "commit": "6cf0736f417924af8d762dd315d83a593b189487",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": "native",
+          "date": "2026-11-21T13:51:24+00:00",
+          "repeat": 3,
+          "command": "uv run python scripts/run_real_eval.py --provider deepseek --model deepseek-flash --benchmark benchmarks/real_tasks.json --tool-protocol native --repeat 3",
+          "headline": {
+            "metric": "pass@1",
+            "value": 1.0,
+            "detail": "30/30 runs passed"
+          },
+          "cost_usd": 0.02531,
+          "model_calls": 168
+        },
+        {
+          "file": "coding-tasks/0.2.0-6cf0736-mini-swe-agent.json",
+          "variant": "mini-swe-agent",
+          "pico_version": "0.2.0",
+          "commit": "6cf0736f417924af8d762dd315d83a593b189487",
+          "dirty": false,
+          "agent": "mini-swe-agent",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": null,
+          "date": "2026-11-21T14:12:25+00:00",
+          "repeat": 3,
+          "command": "uv run --python 3.12 --project ~/code/mini-swe-agent --with fastapi --with orjson python scripts/run_mini_baseline.py --benchmark benchmarks/real_tasks.json --model deepseek-flash --repeat 3",
+          "headline": {
+            "metric": "pass@1",
+            "value": 0.8333,
+            "detail": "25/30 runs passed"
+          },
+          "cost_usd": 0.019344,
+          "model_calls": 183
+        }
+      ]
+    },
+    {
+      "id": "coding-tasks-hard",
+      "group": "能不能把活干完",
+      "title": "8 道多文件任务",
+      "task_source": "fixture",
+      "task_set": "benchmarks/hard_tasks.json",
+      "task_set_sha256": "4f806c12a63b3f7b515d901ed50ed14e5b0da9b198eb9a70933ef77197cedae8",
+      "task_count": 8,
+      "deterministic": false,
+      "results": [
+        {
+          "file": "coding-tasks-hard/0.1.0-8afae8a-text.json",
+          "variant": "text",
+          "pico_version": "0.1.0",
+          "commit": "8afae8ae809222f3ee79d62ba54c9b04294227f7",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": "text",
+          "date": "2026-11-21T03:49:00+00:00",
+          "repeat": 3,
+          "command": "uv run python scripts/run_real_eval.py --provider deepseek --model deepseek-flash --benchmark benchmarks/hard_tasks.json --tool-protocol text --repeat 3",
+          "headline": {
+            "metric": "pass@1",
+            "value": 0.3333,
+            "detail": "8/24 runs passed"
+          },
+          "cost_usd": 0.022621,
+          "model_calls": 136
+        },
+        {
+          "file": "coding-tasks-hard/0.1.0-8afae8a-native.json",
+          "variant": "native",
+          "pico_version": "0.1.0",
+          "commit": "8afae8ae809222f3ee79d62ba54c9b04294227f7",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": "native",
+          "date": "2026-11-21T03:52:58+00:00",
+          "repeat": 3,
+          "command": "uv run python scripts/run_real_eval.py --provider deepseek --model deepseek-flash --benchmark benchmarks/hard_tasks.json --tool-protocol native --repeat 3",
+          "headline": {
+            "metric": "pass@1",
+            "value": 1.0,
+            "detail": "24/24 runs passed"
+          },
+          "cost_usd": 0.039759,
+          "model_calls": 194
+        },
+        {
+          "file": "coding-tasks-hard/0.1.0-8afae8a-mini-swe-agent.json",
+          "variant": "mini-swe-agent",
+          "pico_version": "0.1.0",
+          "commit": "8afae8ae809222f3ee79d62ba54c9b04294227f7",
+          "dirty": false,
+          "agent": "mini-swe-agent",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": null,
+          "date": "2026-11-21T04:04:01+00:00",
+          "repeat": 3,
+          "command": "uv run --python 3.12 --project ~/code/mini-swe-agent --with fastapi --with orjson python scripts/run_mini_baseline.py --benchmark benchmarks/hard_tasks.json --model deepseek-flash --repeat 3",
+          "headline": {
+            "metric": "pass@1",
+            "value": 0.9167,
+            "detail": "22/24 runs passed"
+          },
+          "cost_usd": 0.023698,
+          "model_calls": 156
+        },
+        {
+          "file": "coding-tasks-hard/0.1.0-da9bb0a-text.json",
+          "variant": "text",
+          "pico_version": "0.1.0",
+          "commit": "da9bb0af3a123a29c58281114113c94cb556aa4c",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": "text",
+          "date": "2026-11-21T04:36:38+00:00",
+          "repeat": 3,
+          "command": "uv run python scripts/run_real_eval.py --provider deepseek --model deepseek-flash --benchmark benchmarks/hard_tasks.json --tool-protocol text --repeat 3",
+          "headline": {
+            "metric": "pass@1",
+            "value": 0.875,
+            "detail": "21/24 runs passed"
+          },
+          "cost_usd": 0.053136,
+          "model_calls": 269
+        },
+        {
+          "file": "coding-tasks-hard/0.1.0-da9bb0a-native.json",
+          "variant": "native",
+          "pico_version": "0.1.0",
+          "commit": "da9bb0af3a123a29c58281114113c94cb556aa4c",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": "native",
+          "date": "2026-11-21T04:40:33+00:00",
+          "repeat": 3,
+          "command": "uv run python scripts/run_real_eval.py --provider deepseek --model deepseek-flash --benchmark benchmarks/hard_tasks.json --tool-protocol native --repeat 3",
+          "headline": {
+            "metric": "pass@1",
+            "value": 1.0,
+            "detail": "24/24 runs passed"
+          },
+          "cost_usd": 0.039244,
+          "model_calls": 188
+        },
+        {
+          "file": "coding-tasks-hard/0.2.0-6cf0736-text.json",
+          "variant": "text",
+          "pico_version": "0.2.0",
+          "commit": "6cf0736f417924af8d762dd315d83a593b189487",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": "text",
+          "date": "2026-11-21T14:00:40+00:00",
+          "repeat": 3,
+          "command": "uv run python scripts/run_real_eval.py --provider deepseek --model deepseek-flash --benchmark benchmarks/hard_tasks.json --tool-protocol text --repeat 3",
+          "headline": {
+            "metric": "pass@1",
+            "value": 0.875,
+            "detail": "21/24 runs passed"
+          },
+          "cost_usd": 0.055478,
+          "model_calls": 280
+        },
+        {
+          "file": "coding-tasks-hard/0.2.0-6cf0736-native.json",
+          "variant": "native",
+          "pico_version": "0.2.0",
+          "commit": "6cf0736f417924af8d762dd315d83a593b189487",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": "native",
+          "date": "2026-11-21T14:05:05+00:00",
+          "repeat": 3,
+          "command": "uv run python scripts/run_real_eval.py --provider deepseek --model deepseek-flash --benchmark benchmarks/hard_tasks.json --tool-protocol native --repeat 3",
+          "headline": {
+            "metric": "pass@1",
+            "value": 0.9583,
+            "detail": "23/24 runs passed"
+          },
+          "cost_usd": 0.039177,
+          "model_calls": 187
+        },
+        {
+          "file": "coding-tasks-hard/0.2.0-6cf0736-mini-swe-agent.json",
+          "variant": "mini-swe-agent",
+          "pico_version": "0.2.0",
+          "commit": "6cf0736f417924af8d762dd315d83a593b189487",
+          "dirty": false,
+          "agent": "mini-swe-agent",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": null,
+          "date": "2026-11-21T14:17:31+00:00",
+          "repeat": 3,
+          "command": "uv run --python 3.12 --project ~/code/mini-swe-agent --with fastapi --with orjson python scripts/run_mini_baseline.py --benchmark benchmarks/hard_tasks.json --model deepseek-flash --repeat 3",
+          "headline": {
+            "metric": "pass@1",
+            "value": 0.9583,
+            "detail": "23/24 runs passed"
+          },
+          "cost_usd": 0.020599,
+          "model_calls": 156
+        },
+        {
+          "file": "coding-tasks-hard/0.2.0-fbe7b08-native.json",
+          "variant": "native",
+          "pico_version": "0.2.0",
+          "commit": "fbe7b084c03018a6c80749e892f90e46d343815e",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": "native",
+          "date": "2026-11-22T10:06:17+00:00",
+          "repeat": 3,
+          "command": "uv run python scripts/run_real_eval.py --provider deepseek --model deepseek-flash --benchmark benchmarks/hard_tasks.json --tool-protocol native --repeat 3",
+          "headline": {
+            "metric": "pass@1",
+            "value": 0.9583,
+            "detail": "23/24 runs passed"
+          },
+          "cost_usd": 0.044014,
+          "model_calls": 214
+        },
+        {
+          "file": "coding-tasks-hard/0.2.0-fbe7b08-native+delegate.json",
+          "variant": "native+delegate",
+          "pico_version": "0.2.0",
+          "commit": "fbe7b084c03018a6c80749e892f90e46d343815e",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": "native",
+          "date": "2026-11-22T10:10:38+00:00",
+          "repeat": 3,
+          "command": "uv run python scripts/run_real_eval.py --provider deepseek --model deepseek-flash --benchmark benchmarks/hard_tasks.json --tool-protocol native --repeat 3 --extra-tools delegate",
+          "headline": {
+            "metric": "pass@1",
+            "value": 1.0,
+            "detail": "24/24 runs passed"
+          },
+          "cost_usd": 0.040655,
+          "model_calls": 198
+        }
+      ]
+    },
+    {
+      "id": "context-retention",
+      "group": "设计有没有用",
+      "title": "压缩以后关键事实还在吗",
+      "task_source": "synthetic",
+      "task_set": null,
+      "task_set_sha256": null,
+      "task_count": 3,
+      "deterministic": true,
+      "results": [
+        {
+          "file": "context-retention/0.1.0-8afae8a-deterministic.json",
+          "variant": "deterministic",
+          "pico_version": "0.1.0",
+          "commit": "8afae8ae809222f3ee79d62ba54c9b04294227f7",
+          "dirty": false,
+          "agent": "pico",
+          "model": null,
+          "model_version": null,
+          "response_models": null,
+          "thinking": null,
+          "tool_protocol": null,
+          "date": "2026-11-21T04:14:36+00:00",
+          "repeat": 1,
+          "command": "uv run python scripts/run_retention.py",
+          "headline": {
+            "metric": "head_fact_retention",
+            "value": 0.5,
+            "detail": "16 files, 82% compressed; tail facts 0%"
+          },
+          "cost_usd": null,
+          "model_calls": null
+        },
+        {
+          "file": "context-retention/0.2.0-6cf0736-deterministic.json",
+          "variant": "deterministic",
+          "pico_version": "0.2.0",
+          "commit": "6cf0736f417924af8d762dd315d83a593b189487",
+          "dirty": false,
+          "agent": "pico",
+          "model": null,
+          "model_version": null,
+          "response_models": null,
+          "thinking": null,
+          "tool_protocol": null,
+          "date": "2026-11-21T14:27:29+00:00",
+          "repeat": 1,
+          "command": "uv run python scripts/run_retention.py",
+          "headline": {
+            "metric": "head_fact_retention",
+            "value": 0.5,
+            "detail": "16 files, 82% compressed; tail facts 0%"
+          },
+          "cost_usd": null,
+          "model_calls": null
+        }
+      ]
+    },
+    {
+      "id": "memory-recall",
+      "group": "设计有没有用",
+      "title": "记忆能不能省掉重读",
+      "task_source": "fixture",
+      "task_set": null,
+      "task_set_sha256": null,
+      "task_count": 12,
+      "deterministic": false,
+      "results": [
+        {
+          "file": "memory-recall/0.1.0-8afae8a-deepseek-flash.json",
+          "variant": "deepseek-flash",
+          "pico_version": "0.1.0",
+          "commit": "8afae8ae809222f3ee79d62ba54c9b04294227f7",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": null,
+          "date": "2026-11-21T04:18:29+00:00",
+          "repeat": 1,
+          "command": "uv run python scripts/run_retention.py --provider deepseek --model deepseek-flash",
+          "headline": {
+            "metric": "followup_rereads",
+            "value": 1,
+            "baseline": 16,
+            "detail": "memory off 16 vs on 1 rereads over 24 follow-ups"
+          },
+          "cost_usd": 0.019132,
+          "model_calls": 91
+        },
+        {
+          "file": "memory-recall/0.2.0-6cf0736-deepseek-flash.json",
+          "variant": "deepseek-flash",
+          "pico_version": "0.2.0",
+          "commit": "6cf0736f417924af8d762dd315d83a593b189487",
+          "dirty": false,
+          "agent": "pico",
+          "model": "deepseek-flash",
+          "model_version": "DeepSeek-V4.1-Flash-1017",
+          "response_models": [
+            "deepseek-flash"
+          ],
+          "thinking": false,
+          "tool_protocol": null,
+          "date": "2026-11-21T14:32:30+00:00",
+          "repeat": 1,
+          "command": "uv run python scripts/run_retention.py --provider deepseek --model deepseek-flash",
+          "headline": {
+            "metric": "followup_rereads",
+            "value": 2,
+            "baseline": 16,
+            "detail": "memory off 16 vs on 2 rereads over 24 follow-ups"
+          },
+          "cost_usd": 0.019282,
+          "model_calls": 91
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "group": "设计有没有用",
+      "title": "中断以后能不能接着干",
+      "task_source": "synthetic",
+      "task_set": null,
+      "task_set_sha256": null,
+      "task_count": 10,
+      "deterministic": true,
+      "results": [
+        {
+          "file": "recovery/0.2.0-6cf0736-scripted.json",
+          "variant": "scripted",
+          "pico_version": "0.2.0",
+          "commit": "6cf0736f417924af8d762dd315d83a593b189487",
+          "dirty": false,
+          "agent": "pico",
+          "model": "scripted",
+          "model_version": null,
+          "response_models": null,
+          "thinking": null,
+          "tool_protocol": null,
+          "date": "2026-11-21T13:42:27+00:00",
+          "repeat": 3,
+          "command": "uv run python scripts/run_recovery_and_writes.py ",
+          "headline": {
+            "metric": "resume_success_rate",
+            "value": 0.9,
+            "baseline": 0.0,
+            "detail": "resume on 90% vs off 0%; workspace drift detected 100%, false accept 0% (scripted model)"
+          },
+          "cost_usd": null,
+          "model_calls": null
+        }
+      ]
+    },
+    {
+      "id": "session-writes",
+      "group": "设计有没有用",
+      "title": "长会话写了多少盘",
+      "task_source": "synthetic",
+      "task_set": null,
+      "task_set_sha256": null,
+      "task_count": 3,
+      "deterministic": true,
+      "results": [
+        {
+          "file": "session-writes/0.2.0-6cf0736-deterministic.json",
+          "variant": "deterministic",
+          "pico_version": "0.2.0",
+          "commit": "6cf0736f417924af8d762dd315d83a593b189487",
+          "dirty": false,
+          "agent": "pico",
+          "model": "scripted",
+          "model_version": null,
+          "response_models": null,
+          "thinking": null,
+          "tool_protocol": null,
+          "date": "2026-11-21T13:43:30+00:00",
+          "repeat": 1,
+          "command": "uv run python scripts/run_recovery_and_writes.py ",
+          "headline": {
+            "metric": "session_bytes_written",
+            "value": 4113497,
+            "detail": "50 steps: 4.11 MB over 104 saves, 8 checkpoints kept"
+          },
+          "cost_usd": null,
+          "model_calls": null
+        }
+      ]
+    }
+  ],
+  "legacy": [
+    {
+      "dir": "main-resume-repro-2026-06-07",
+      "note": "作者实验参考：2026-06-07 在旧 main 上用脚本模型跑的，简历 2.0 的数字出自这里，证明的是 harness 合同，不是真实模型表现。"
+    }
+  ]
+}

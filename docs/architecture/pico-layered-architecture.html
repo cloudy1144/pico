@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PICO · 分层架构</title>
+<style>
+  :root {
+    --ink: #1d1d1f;
+    --muted: #56575b;
+    --faint: #85868a;
+    --line: #dcdcda;
+    --card: #ffffff;
+    --page: #f4f4f2;
+
+    --blue-a: #f1f6ff;
+    --blue-b: #e1ecff;
+    --blue-line: #c2d4f3;
+
+    --violet-a: #f0f1ff;
+    --violet-b: #e0e4ff;
+    --violet-line: #c4caf3;
+
+    --green-a: #edf8f0;
+    --green-b: #ddf1e3;
+    --green-line: #b5dec1;
+
+    --deep-green-a: #e2f4e8;
+    --deep-green-line: #9fd2b0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--page);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    padding: 28px 20px 40px;
+  }
+
+  .canvas {
+    max-width: 1280px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid #e4e4e1;
+    border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.06);
+    padding: 28px 34px 26px;
+  }
+
+  /* ---------- 头部 ---------- */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ececea;
+    margin-bottom: 22px;
+  }
+  .title-wrap { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+  .title {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    line-height: 1.1;
+  }
+  .subtitle {
+    font-size: 19px;
+    font-weight: 500;
+    color: #3c3d40;
+  }
+  .badge {
+    flex: none;
+    font-size: 12px;
+    color: #5a5b5f;
+    border: 1px solid #d8d8d5;
+    background: #fbfbfa;
+    padding: 6px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  /* ---------- 主体栅格 ---------- */
+  .board {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 232px;
+    column-gap: 52px;
+    align-items: stretch;
+  }
+
+  .layers {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  /* ---------- 层 ---------- */
+  .layer {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 12px 14px;
+  }
+
+  .layer-meta {
+    flex: none;
+    width: 152px;
+    padding: 2px 2px 2px 2px;
+  }
+  .layer-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    margin-bottom: 3px;
+  }
+  .layer-title .lv { margin-right: 4px; }
+  .layer-sub {
+    font-size: 12px;
+    font-weight: 600;
+    color: #3f4044;
+    line-height: 1.45;
+    word-break: break-word;
+  }
+  .layer-desc {
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 1.65;
+    color: #66676b;
+  }
+
+  .layer-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  /* ---------- 节点盒子 ---------- */
+  .row-nodes {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .row-nodes > .node { flex: 1; }
+
+  .node {
+    border-radius: 8px;
+    border: 1px solid var(--blue-line);
+    background: linear-gradient(180deg, var(--blue-a), var(--blue-b));
+    padding: 9px 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+  }
+  .node .n-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .node .n-sub {
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: #4f5054;
+  }
+  .node.wide { padding: 11px 14px; }
+  .node.blue { border-color: var(--blue-line); background: linear-gradient(180deg, var(--blue-a), var(--blue-b)); }
+  .node.violet { border-color: var(--violet-line); background: linear-gradient(180deg, var(--violet-a), var(--violet-b)); }
+  .node.green { border-color: var(--green-line); background: linear-gradient(180deg, var(--green-a), var(--green-b)); }
+
+  /* 节点间小箭头 */
+  .conn {
+    flex: none;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 62px;
+  }
+  .conn .conn-label {
+    font-size: 9.5px;
+    color: var(--faint);
+    white-space: nowrap;
+  }
+  .conn svg { display: block; }
+
+  .agent-row {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+  }
+  .agent-row > .node { flex: 1; }
+
+  /* L3 底部工具带 */
+  .tool-band {
+    border-radius: 8px;
+    border: 1px solid var(--green-line);
+    background: linear-gradient(180deg, var(--green-a), var(--green-b));
+    padding: 9px 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .tool-band .n-title { font-size: 12.5px; font-weight: 700; }
+  .tool-band .n-sub { font-size: 10.5px; color: #4f5054; }
+
+  /* ---------- 层间竖向箭头 ---------- */
+  .v-gap {
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .v-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    transform: translateX(38px);
+  }
+  .v-arrow .v-label {
+    font-size: 9.5px;
+    color: var(--faint);
+    margin-bottom: 1px;
+    white-space: nowrap;
+  }
+
+  /* ---------- 指向右侧装配列的小箭头 ---------- */
+  .side-arrow {
+    position: absolute;
+    right: -44px;
+    top: 50%;
+    width: 40px;
+    height: 16px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+  }
+  .side-arrow svg { display: block; }
+
+  /* ---------- 右侧 Composition Root ---------- */
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .root-box {
+    border: 1px solid var(--deep-green-line);
+    background: linear-gradient(180deg, var(--deep-green-a), #d5eede);
+    border-radius: 10px;
+    padding: 12px 12px;
+    text-align: center;
+  }
+  .root-box .r-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .root-box .r-sub {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #3f4a42;
+  }
+
+  .root-connector {
+    display: flex;
+    justify-content: center;
+    height: 18px;
+    align-items: center;
+    color: #6b7d70;
+  }
+
+  .side-box {
+    flex: 1;
+    min-height: 66px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 1px solid var(--green-line);
+    background: linear-gradient(180deg, var(--green-a), var(--green-b));
+    border-radius: 10px;
+    padding: 10px 10px;
+    text-align: center;
+  }
+  .side-box .s-title {
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .side-box .s-sub {
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: #465049;
+  }
+
+  /* ---------- 底部图例 ---------- */
+  .footer {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px dashed #e2e2df;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: #77787c;
+  }
+  .legend { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .legend-line {
+    width: 22px;
+    height: 0;
+    border-top: 1.5px solid #4a4b4f;
+  }
+  .legend-line.dashed { border-top-style: dashed; }
+
+  @media (max-width: 1120px) {
+    .canvas { padding: 22px 20px; }
+    .board { grid-template-columns: minmax(0, 1fr) 200px; column-gap: 42px; }
+    .layer-meta { width: 128px; }
+    .side-arrow { right: -36px; width: 32px; }
+  }
+  @media (max-width: 900px) {
+    body { padding: 14px 10px; }
+    .board { grid-template-columns: 1fr; row-gap: 22px; }
+    .side-arrow { display: none; }
+    .side { flex-direction: row; flex-wrap: wrap; }
+    .root-box { width: 100%; }
+    .root-connector { display: none; }
+    .side-box { flex: 1 1 40%; }
+    .conn { width: 44px; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .canvas { box-shadow: none; border: none; padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- 标题 -->
+  <header class="header">
+    <div class="title-wrap">
+      <h1 class="title">PICO · 分层架构</h1>
+      <span class="subtitle">一次任务请求，穿过五层</span>
+    </div>
+    <div class="badge">本地 Coding Agent · v0.2.1</div>
+  </header>
+
+  <!-- 主体 -->
+  <div class="board">
+    <div class="layers">
+
+      <!-- L1 -->
+      <section class="layer">
+        <div class="layer-meta">
+          <div class="layer-title"><span class="lv">L1</span>交互入口</div>
+          <div class="layer-sub">命令行与终端界面</div>
+          <div class="layer-desc">REPL 对话 / 单次任务<br>会话恢复 / 运行回放</div>
+        </div>
+        <div class="layer-body">
+          <div class="row-nodes">
+            <div class="node">
+              <div class="n-title">交互 REPL</div>
+              <div class="n-sub">多轮对话 / 内置命令</div>
+            </div>
+            <div class="node">
+              <div class="n-title">单次任务</div>
+              <div class="n-sub">一条指令完成一次任务</div>
+            </div>
+            <div class="node">
+              <div class="n-title">会话恢复</div>
+              <div class="n-sub">接着上次会话继续跑</div>
+            </div>
+            <div class="node">
+              <div class="n-title">回放复核</div>
+              <div class="n-sub">离线复核历史运行</div>
+            </div>
+          </div>
+        </div>
+        <span class="side-arrow">
+          <svg width="40" height="16" viewBox="0 0 40 16" fill="none">
+            <path d="M0 8H34" stroke="#232426" stroke-width="1.7"/>
+            <path d="M32 3.2L39 8L32 12.8" stroke="#232426" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </span>
+      </section>
+
+      <div class="v-gap">
+        <div class="v-arrow">
+          <span class="v-label">启动参数 / 用户输入</span>
+          <svg width="16" height="18" viewBox="0 0 16 18" fill="none">
+            <path d="M8 0V13" stroke="#232426" stroke-width="1.7"/>
+            <path d="M3 11L8 17L13 11" stroke="#232426" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- L2 -->
+      <section class="layer">
+        <div class="layer-meta">
+          <div class="layer-title"><span class="lv">L2</span>装配与配置</div>
+          <div class="layer-sub">统一装配 · 配置加载</div>
+          <div class="layer-desc">参数解析 / 模型后端选择<br>审批模式 / 项目配置加载</div>
+        </div>
+        <div class="layer-body">
+          <div class="node wide blue">
+            <div class="n-title">统一装配 · 参数解析 · 模型后端 · 审批模式 · 会话装载</div>
+            <div class="n-sub">入口层只做装配：把配置、模型后端、工作区和存储对象组装成一个可运行的智能体</div>
+          </div>
+        </div>
+        <span class="side-arrow">
+          <svg width="40" height="16" viewBox="0 0 40 16" fill="none">
+            <path d="M0 8H34" stroke="#232426" stroke-width="1.7"/>
+            <path d="M32 3.2L39 8L32 12.8" stroke="#232426" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </span>
+      </section>
+
+      <div class="v-gap">
+        <div class="v-arrow">
+          <span class="v-label">任务请求</span>
+          <svg width="16" height="18" viewBox="0 0 16 18" fill="none">
+            <path d="M8 0V13" stroke="#232426" stroke-width="1.7"/>
+            <path d="M3 11L8 17L13 11" stroke="#232426" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- L3 -->
+      <section class="layer">
+        <div class="layer-meta">
+          <div class="layer-title"><span class="lv">L3</span>运行时执行</div>
+          <div class="layer-sub">运行时门面 · 主循环</div>
+          <div class="layer-desc">主协调 / 步进循环<br>每步：组装 → 模型 → 解析 → 闸口</div>
+        </div>
+        <div class="layer-body">
+          <div class="agent-row">
+            <div class="node violet">
+              <div class="n-title">运行时门面（主协调）</div>
+              <div class="n-sub">调度各子系统 · 会话状态 · 审批</div>
+            </div>
+            <div class="conn">
+              <span class="conn-label">驱动步进</span>
+              <svg width="46" height="12" viewBox="0 0 46 12" fill="none">
+                <path d="M0 6H40" stroke="#232426" stroke-width="1.6"/>
+                <path d="M38 2L45 6L38 10" stroke="#232426" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </div>
+            <div class="node violet">
+              <div class="n-title">主循环（Agent Loop）</div>
+              <div class="n-sub">组装上下文 · 调模型 · 解析 · 重试</div>
+            </div>
+            <div class="conn">
+              <span class="conn-label">工具调用</span>
+              <svg width="46" height="12" viewBox="0 0 46 12" fill="none">
+                <path d="M0 6H40" stroke="#232426" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <path d="M38 2L45 6L38 10" stroke="#232426" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </div>
+            <div class="node violet">
+              <div class="n-title">工具执行器（闸口）</div>
+              <div class="n-sub">白名单 · 参数校验 · 审批 · 快照</div>
+            </div>
+          </div>
+          <div class="tool-band">
+            <div class="n-title">内置工具 · 外部工具 · 技能正文 · 只读子智能体</div>
+            <div class="n-sub">所有工具走同一道参数校验、审批与过程追踪；子运行挂在父运行下面</div>
+          </div>
+        </div>
+        <span class="side-arrow">
+          <svg width="40" height="16" viewBox="0 0 40 16" fill="none">
+            <path d="M0 8H34" stroke="#232426" stroke-width="1.7"/>
+            <path d="M32 3.2L39 8L32 12.8" stroke="#232426" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </span>
+      </section>
+
+      <div class="v-gap">
+        <div class="v-arrow">
+          <span class="v-label">上下文 / 工具 / 安全策略</span>
+          <svg width="16" height="18" viewBox="0 0 16 18" fill="none">
+            <path d="M8 0V13" stroke="#232426" stroke-width="1.7"/>
+            <path d="M3 11L8 17L13 11" stroke="#232426" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- L4 -->
+      <section class="layer">
+        <div class="layer-meta">
+          <div class="layer-title"><span class="lv">L4</span>能力与上下文</div>
+          <div class="layer-sub">上下文 · 工具 · 记忆 · 安全</div>
+          <div class="layer-desc">按预算组装提示词<br>工具接入与分层记忆</div>
+        </div>
+        <div class="layer-body">
+          <div class="row-nodes">
+            <div class="node">
+              <div class="n-title">提示词与上下文</div>
+              <div class="n-sub">稳定前缀 · 五段预算<br>分级压缩 · 相关记忆召回</div>
+            </div>
+            <div class="node">
+              <div class="n-title">工具与外部接入</div>
+              <div class="n-sub">内置工具 · 按需加载工具<br>外部协议接入 · 技能加载</div>
+            </div>
+            <div class="node">
+              <div class="n-title">记忆与技能</div>
+              <div class="n-sub">分层工作记忆 · 过程笔记<br>长期记忆 · 技能按需加载</div>
+            </div>
+            <div class="node">
+              <div class="n-title">安全与工作区</div>
+              <div class="n-sub">密钥脱敏 · 危险命令拒绝<br>Git 守卫 · 工作区快照</div>
+            </div>
+          </div>
+        </div>
+        <span class="side-arrow">
+          <svg width="40" height="16" viewBox="0 0 40 16" fill="none">
+            <path d="M0 8H34" stroke="#232426" stroke-width="1.7"/>
+            <path d="M32 3.2L39 8L32 12.8" stroke="#232426" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </span>
+      </section>
+
+      <div class="v-gap">
+        <div class="v-arrow">
+          <span class="v-label">模型请求 / 工件读写</span>
+          <svg width="16" height="18" viewBox="0 0 16 18" fill="none">
+            <path d="M8 0V13" stroke="#232426" stroke-width="1.7"/>
+            <path d="M3 11L8 17L13 11" stroke="#232426" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- L5 -->
+      <section class="layer">
+        <div class="layer-meta">
+          <div class="layer-title"><span class="lv">L5</span>持久化与外部</div>
+          <div class="layer-sub">工件 · 后端 · 评测</div>
+          <div class="layer-desc">运行工件落盘 / 断点续跑<br>多模型后端 / 可复现评测</div>
+        </div>
+        <div class="layer-body">
+          <div class="row-nodes">
+            <div class="node">
+              <div class="n-title">运行工件</div>
+              <div class="n-sub">任务状态 · 事件时间线<br>运行报告 · 内容寻址快照</div>
+            </div>
+            <div class="node">
+              <div class="n-title">会话与断点</div>
+              <div class="n-sub">会话持久化 · 最多 8 个断点<br>原子写入 · 工作区一致性校验</div>
+            </div>
+            <div class="node">
+              <div class="n-title">模型后端</div>
+              <div class="n-sub">兼容 DeepSeek / OpenAI / Anthropic<br>本地 Ollama · 测试假模型</div>
+            </div>
+            <div class="node">
+              <div class="n-title">评测与回放</div>
+              <div class="n-sub">通过率 · 结果溯源 · 消融评测<br>离线回放复核</div>
+            </div>
+          </div>
+        </div>
+        <span class="side-arrow">
+          <svg width="40" height="16" viewBox="0 0 40 16" fill="none">
+            <path d="M0 8H34" stroke="#232426" stroke-width="1.7"/>
+            <path d="M32 3.2L39 8L32 12.8" stroke="#232426" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </span>
+      </section>
+
+    </div><!-- /layers -->
+
+    <!-- 右侧装配列 -->
+    <aside class="side">
+      <div class="root-box">
+        <div class="r-title">Composition Root 装配</div>
+        <div class="r-sub">统一装配入口</div>
+      </div>
+      <div class="root-connector">
+        <svg width="14" height="18" viewBox="0 0 14 18" fill="none">
+          <path d="M7 0V13" stroke="#6b7d70" stroke-width="1.4" stroke-dasharray="3 3"/>
+          <path d="M2 11L7 17L12 11" stroke="#6b7d70" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="side-box">
+        <div class="s-title">装配入口</div>
+        <div class="s-sub">解析启动参数<br>分流 REPL / 单次任务 / 回放</div>
+      </div>
+      <div class="side-box">
+        <div class="s-title">装配运行时</div>
+        <div class="s-sub">组装运行时门面与主循环<br>会话 · 运行目录 · 审批回调</div>
+      </div>
+      <div class="side-box">
+        <div class="s-title">装配能力</div>
+        <div class="s-sub">工具注册表 · 记忆与技能<br>外部工具客户端 · 上下文预算</div>
+      </div>
+      <div class="side-box">
+        <div class="s-title">装配基础设施</div>
+        <div class="s-sub">选择模型后端 · 会话存储<br>运行存储 · 长期记忆存储</div>
+      </div>
+    </aside>
+  </div><!-- /board -->
+
+  <footer class="footer">
+    <div class="legend">
+      <span class="legend-item"><span class="legend-line"></span>控制流</span>
+      <span class="legend-item"><span class="legend-line dashed"></span>装配 / 可选路径</span>
+    </div>
+    <div>纯 Python 标准库 · 零运行时依赖 · 一次请求 = 组装上下文 → 调模型 → 解析 → 闸口 → 执行 → 落盘闭环</div>
+  </footer>
+
+</div>
+</body>
+</html>

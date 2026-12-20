@@ -1,0 +1,291 @@
+{
+  "schema_version": 3,
+  "benchmark": {
+    "id": "context-retention",
+    "group": "设计有没有用",
+    "title": "压缩以后关键事实还在吗",
+    "task_source": "synthetic",
+    "task_count": 3
+  },
+  "runtime": {
+    "agent": "pico",
+    "pico_version": "0.2.0",
+    "commit": "6cf0736f417924af8d762dd315d83a593b189487",
+    "dirty": false,
+    "provider": null,
+    "model": null
+  },
+  "reproducibility": {
+    "command": "uv run python scripts/run_retention.py",
+    "date": "2026-11-21T14:27:29+00:00",
+    "repeat": 1,
+    "machine": {
+      "os": "Darwin",
+      "os_release": "25.4.0",
+      "arch": "arm64",
+      "python": "3.14.6",
+      "cpu_count": 10
+    }
+  },
+  "cost": null,
+  "headline": {
+    "metric": "head_fact_retention",
+    "value": 0.5,
+    "detail": "16 files, 82% compressed; tail facts 0%"
+  },
+  "summary": [
+    {
+      "files": 4,
+      "compression_ratio": 0.509,
+      "prompt_chars": 9032,
+      "raw_prompt_chars": 18396,
+      "head_fact_retention": 1.0,
+      "tail_fact_retention": 0.0,
+      "older_head_retention": null,
+      "older_tail_retention": null
+    },
+    {
+      "files": 8,
+      "compression_ratio": 0.6728,
+      "prompt_chars": 10518,
+      "raw_prompt_chars": 32148,
+      "head_fact_retention": 1.0,
+      "tail_fact_retention": 0.0,
+      "older_head_retention": 1.0,
+      "older_tail_retention": 0.0
+    },
+    {
+      "files": 16,
+      "compression_ratio": 0.82,
+      "prompt_chars": 10544,
+      "raw_prompt_chars": 58587,
+      "head_fact_retention": 0.5,
+      "tail_fact_retention": 0.0,
+      "older_head_retention": 0.2727,
+      "older_tail_retention": 0.0
+    }
+  ],
+  "rows": [
+    {
+      "files": 4,
+      "file": 0,
+      "recent": true,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 4,
+      "file": 1,
+      "recent": true,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 4,
+      "file": 2,
+      "recent": true,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 4,
+      "file": 3,
+      "recent": true,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 4,
+      "summary_row": true,
+      "prompt_chars": 9032,
+      "raw_prompt_chars": 18396,
+      "compression_ratio": 0.509,
+      "budget_reductions": 0
+    },
+    {
+      "files": 8,
+      "file": 0,
+      "recent": false,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 8,
+      "file": 1,
+      "recent": false,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 8,
+      "file": 2,
+      "recent": false,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 8,
+      "file": 3,
+      "recent": true,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 8,
+      "file": 4,
+      "recent": true,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 8,
+      "file": 5,
+      "recent": true,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 8,
+      "file": 6,
+      "recent": true,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 8,
+      "file": 7,
+      "recent": true,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 8,
+      "summary_row": true,
+      "prompt_chars": 10518,
+      "raw_prompt_chars": 32148,
+      "compression_ratio": 0.6728,
+      "budget_reductions": 0
+    },
+    {
+      "files": 16,
+      "file": 0,
+      "recent": false,
+      "head_kept": false,
+      "tail_kept": false
+    },
+    {
+      "files": 16,
+      "file": 1,
+      "recent": false,
+      "head_kept": false,
+      "tail_kept": false
+    },
+    {
+      "files": 16,
+      "file": 2,
+      "recent": false,
+      "head_kept": false,
+      "tail_kept": false
+    },
+    {
+      "files": 16,
+      "file": 3,
+      "recent": false,
+      "head_kept": false,
+      "tail_kept": false
+    },
+    {
+      "files": 16,
+      "file": 4,
+      "recent": false,
+      "head_kept": false,
+      "tail_kept": false
+    },
+    {
+      "files": 16,
+      "file": 5,
+      "recent": false,
+      "head_kept": false,
+      "tail_kept": false
+    },
+    {
+      "files": 16,
+      "file": 6,
+      "recent": false,
+      "head_kept": false,
+      "tail_kept": false
+    },
+    {
+      "files": 16,
+      "file": 7,
+      "recent": false,
+      "head_kept": false,
+      "tail_kept": false
+    },
+    {
+      "files": 16,
+      "file": 8,
+      "recent": false,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 16,
+      "file": 9,
+      "recent": false,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 16,
+      "file": 10,
+      "recent": false,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 16,
+      "file": 11,
+      "recent": true,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 16,
+      "file": 12,
+      "recent": true,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 16,
+      "file": 13,
+      "recent": true,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 16,
+      "file": 14,
+      "recent": true,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 16,
+      "file": 15,
+      "recent": true,
+      "head_kept": true,
+      "tail_kept": false
+    },
+    {
+      "files": 16,
+      "summary_row": true,
+      "prompt_chars": 10544,
+      "raw_prompt_chars": 58587,
+      "compression_ratio": 0.82,
+      "budget_reductions": 0
+    }
+  ],
+  "deterministic": true
+}

@@ -1,0 +1,583 @@
+{
+  "schema_version": 3,
+  "benchmark": {
+    "id": "coding-tasks",
+    "group": "能不能把活干完",
+    "title": "10 道小修改任务",
+    "task_source": "fixture",
+    "task_set": "benchmarks/real_tasks.json",
+    "task_set_sha256": "000a29a43a55b5e16307dec07a6d360af9f761656ec5903753304876d1df733c",
+    "task_count": 10
+  },
+  "runtime": {
+    "agent": "mini-swe-agent",
+    "pico_version": "0.2.0",
+    "commit": "6cf0736f417924af8d762dd315d83a593b189487",
+    "dirty": false,
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "model_version": "DeepSeek-V4.1-Flash-1017",
+    "thinking": false,
+    "baseline": {
+      "agent": "mini-swe-agent",
+      "version": "2.4.5",
+      "environment": "docker python:3.12-slim"
+    },
+    "response_models": [
+      "deepseek-flash"
+    ]
+  },
+  "reproducibility": {
+    "command": "uv run --python 3.12 --project ~/code/mini-swe-agent --with fastapi --with orjson python scripts/run_mini_baseline.py --benchmark benchmarks/real_tasks.json --model deepseek-flash --repeat 3",
+    "date": "2026-11-21T14:12:25+00:00",
+    "repeat": 3,
+    "machine": {
+      "os": "Darwin",
+      "os_release": "25.4.0",
+      "arch": "arm64",
+      "python": "3.12.13",
+      "cpu_count": 10
+    }
+  },
+  "cost": {
+    "model_calls": 183,
+    "calls_without_usage": 0,
+    "peak_calls": 0,
+    "input_tokens": 313422,
+    "cached_tokens": 272384,
+    "output_tokens": 20619,
+    "cost_usd": 0.019344,
+    "price_source": "https://api-docs.deepseek.com/quick_start/pricing (checked 2026-11-21)",
+    "response_models": [
+      "deepseek-flash"
+    ]
+  },
+  "headline": {
+    "metric": "pass@1",
+    "value": 0.8333,
+    "detail": "25/30 runs passed"
+  },
+  "summary": {
+    "runs": 30,
+    "passed": 25,
+    "pass_at_1": 0.8333,
+    "cost_usd": 0.019345,
+    "cost_per_passed_run_usd": 0.000774,
+    "avg_model_calls": 6.1,
+    "failure_attributions": {
+      "step_limit": 5
+    }
+  },
+  "rows": [
+    {
+      "id": "fix_off_by_one",
+      "category": "bugfix",
+      "repeat": 0,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 7,
+      "seconds": 10.9,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 12020,
+        "cached_tokens": 10240,
+        "output_tokens": 587,
+        "cost_usd": 0.00065
+      }
+    },
+    {
+      "id": "fix_binary_search",
+      "category": "bugfix",
+      "repeat": 0,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 7,
+      "seconds": 12.5,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 12501,
+        "cached_tokens": 10880,
+        "output_tokens": 860,
+        "cost_usd": 0.000792
+      }
+    },
+    {
+      "id": "implement_slugify",
+      "category": "feature",
+      "repeat": 0,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 5,
+      "seconds": 9.5,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 8292,
+        "cached_tokens": 7168,
+        "output_tokens": 709,
+        "cost_usd": 0.000616
+      }
+    },
+    {
+      "id": "config_default_and_docs",
+      "category": "multi-file",
+      "repeat": 0,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 5,
+      "seconds": 7.2,
+      "verifier_stderr": "",
+      "metrics": {
+        "input_tokens": 7194,
+        "cached_tokens": 6144,
+        "output_tokens": 469,
+        "cost_usd": 0.000457
+      }
+    },
+    {
+      "id": "rename_function",
+      "category": "multi-file",
+      "repeat": 0,
+      "passed": false,
+      "failure_attribution": "step_limit",
+      "exit_status": "LimitsExceeded",
+      "model_calls": 8,
+      "seconds": 12.2,
+      "verifier_stderr": "",
+      "metrics": {
+        "input_tokens": 14801,
+        "cached_tokens": 13056,
+        "output_tokens": 1069,
+        "cost_usd": 0.000942
+      }
+    },
+    {
+      "id": "blank_json_config",
+      "category": "bugfix",
+      "repeat": 0,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 10.2,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 9837,
+        "cached_tokens": 8576,
+        "output_tokens": 643,
+        "cost_usd": 0.000601
+      }
+    },
+    {
+      "id": "key_error_from_traceback",
+      "category": "bugfix",
+      "repeat": 0,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 7.7,
+      "verifier_stderr": "",
+      "metrics": {
+        "input_tokens": 8675,
+        "cached_tokens": 7552,
+        "output_tokens": 634,
+        "cost_usd": 0.000572
+      }
+    },
+    {
+      "id": "readme_install_section",
+      "category": "documentation",
+      "repeat": 0,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 4,
+      "seconds": 6.0,
+      "verifier_stderr": "",
+      "metrics": {
+        "input_tokens": 5336,
+        "cached_tokens": 4608,
+        "output_tokens": 336,
+        "cost_usd": 0.000325
+      }
+    },
+    {
+      "id": "write_unit_tests",
+      "category": "tests",
+      "repeat": 0,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 5,
+      "seconds": 8.4,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 7820,
+        "cached_tokens": 6912,
+        "output_tokens": 604,
+        "cost_usd": 0.000519
+      }
+    },
+    {
+      "id": "resolve_todo",
+      "category": "navigation",
+      "repeat": 0,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 5,
+      "seconds": 8.5,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 7636,
+        "cached_tokens": 6656,
+        "output_tokens": 506,
+        "cost_usd": 0.000471
+      }
+    },
+    {
+      "id": "fix_off_by_one",
+      "category": "bugfix",
+      "repeat": 1,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 10.6,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 9701,
+        "cached_tokens": 8448,
+        "output_tokens": 627,
+        "cost_usd": 0.000589
+      }
+    },
+    {
+      "id": "fix_binary_search",
+      "category": "bugfix",
+      "repeat": 1,
+      "passed": false,
+      "failure_attribution": "step_limit",
+      "exit_status": "LimitsExceeded",
+      "model_calls": 8,
+      "seconds": 12.2,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 14733,
+        "cached_tokens": 12928,
+        "output_tokens": 895,
+        "cost_usd": 0.000847
+      }
+    },
+    {
+      "id": "implement_slugify",
+      "category": "feature",
+      "repeat": 1,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 10.2,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 10481,
+        "cached_tokens": 9088,
+        "output_tokens": 744,
+        "cost_usd": 0.000683
+      }
+    },
+    {
+      "id": "config_default_and_docs",
+      "category": "multi-file",
+      "repeat": 1,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 8,
+      "seconds": 12.1,
+      "verifier_stderr": "",
+      "metrics": {
+        "input_tokens": 14170,
+        "cached_tokens": 12544,
+        "output_tokens": 883,
+        "cost_usd": 0.000811
+      }
+    },
+    {
+      "id": "rename_function",
+      "category": "multi-file",
+      "repeat": 1,
+      "passed": false,
+      "failure_attribution": "step_limit",
+      "exit_status": "LimitsExceeded",
+      "model_calls": 8,
+      "seconds": 72.4,
+      "verifier_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nAssertionError\n",
+      "metrics": {
+        "input_tokens": 14358,
+        "cached_tokens": 12800,
+        "output_tokens": 940,
+        "cost_usd": 0.000836
+      }
+    },
+    {
+      "id": "blank_json_config",
+      "category": "bugfix",
+      "repeat": 1,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 10.1,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 10455,
+        "cached_tokens": 8960,
+        "output_tokens": 642,
+        "cost_usd": 0.000636
+      }
+    },
+    {
+      "id": "key_error_from_traceback",
+      "category": "bugfix",
+      "repeat": 1,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 9.1,
+      "verifier_stderr": "",
+      "metrics": {
+        "input_tokens": 8766,
+        "cached_tokens": 7552,
+        "output_tokens": 638,
+        "cost_usd": 0.000588
+      }
+    },
+    {
+      "id": "readme_install_section",
+      "category": "documentation",
+      "repeat": 1,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 3,
+      "seconds": 3.3,
+      "verifier_stderr": "",
+      "metrics": {
+        "input_tokens": 3828,
+        "cached_tokens": 3200,
+        "output_tokens": 296,
+        "cost_usd": 0.000281
+      }
+    },
+    {
+      "id": "write_unit_tests",
+      "category": "tests",
+      "repeat": 1,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 5,
+      "seconds": 8.0,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 7851,
+        "cached_tokens": 6656,
+        "output_tokens": 627,
+        "cost_usd": 0.000575
+      }
+    },
+    {
+      "id": "resolve_todo",
+      "category": "navigation",
+      "repeat": 1,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 10.9,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 10380,
+        "cached_tokens": 9088,
+        "output_tokens": 757,
+        "cost_usd": 0.000675
+      }
+    },
+    {
+      "id": "fix_off_by_one",
+      "category": "bugfix",
+      "repeat": 2,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 10.5,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 10206,
+        "cached_tokens": 8960,
+        "output_tokens": 638,
+        "cost_usd": 0.000597
+      }
+    },
+    {
+      "id": "fix_binary_search",
+      "category": "bugfix",
+      "repeat": 2,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 7,
+      "seconds": 13.0,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 13138,
+        "cached_tokens": 11264,
+        "output_tokens": 853,
+        "cost_usd": 0.000827
+      }
+    },
+    {
+      "id": "implement_slugify",
+      "category": "feature",
+      "repeat": 2,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 7,
+      "seconds": 12.2,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 14705,
+        "cached_tokens": 12672,
+        "output_tokens": 750,
+        "cost_usd": 0.000793
+      }
+    },
+    {
+      "id": "config_default_and_docs",
+      "category": "multi-file",
+      "repeat": 2,
+      "passed": false,
+      "failure_attribution": "step_limit",
+      "exit_status": "LimitsExceeded",
+      "model_calls": 8,
+      "seconds": 14.4,
+      "verifier_stderr": "",
+      "metrics": {
+        "input_tokens": 14511,
+        "cached_tokens": 12928,
+        "output_tokens": 1040,
+        "cost_usd": 0.0009
+      }
+    },
+    {
+      "id": "rename_function",
+      "category": "multi-file",
+      "repeat": 2,
+      "passed": false,
+      "failure_attribution": "step_limit",
+      "exit_status": "LimitsExceeded",
+      "model_calls": 8,
+      "seconds": 74.7,
+      "verifier_stderr": "",
+      "metrics": {
+        "input_tokens": 18748,
+        "cached_tokens": 16256,
+        "output_tokens": 1127,
+        "cost_usd": 0.001099
+      }
+    },
+    {
+      "id": "blank_json_config",
+      "category": "bugfix",
+      "repeat": 2,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 7,
+      "seconds": 13.2,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 13743,
+        "cached_tokens": 11904,
+        "output_tokens": 849,
+        "cost_usd": 0.000821
+      }
+    },
+    {
+      "id": "key_error_from_traceback",
+      "category": "bugfix",
+      "repeat": 2,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 7,
+      "seconds": 9.8,
+      "verifier_stderr": "",
+      "metrics": {
+        "input_tokens": 10734,
+        "cached_tokens": 9344,
+        "output_tokens": 729,
+        "cost_usd": 0.000674
+      }
+    },
+    {
+      "id": "readme_install_section",
+      "category": "documentation",
+      "repeat": 2,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 3,
+      "seconds": 4.1,
+      "verifier_stderr": "",
+      "metrics": {
+        "input_tokens": 3833,
+        "cached_tokens": 3200,
+        "output_tokens": 298,
+        "cost_usd": 0.000283
+      }
+    },
+    {
+      "id": "write_unit_tests",
+      "category": "tests",
+      "repeat": 2,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 5,
+      "seconds": 8.4,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 7308,
+        "cached_tokens": 6272,
+        "output_tokens": 495,
+        "cost_usd": 0.000471
+      }
+    },
+    {
+      "id": "resolve_todo",
+      "category": "navigation",
+      "repeat": 2,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 5,
+      "seconds": 8.2,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 7661,
+        "cached_tokens": 6528,
+        "output_tokens": 374,
+        "cost_usd": 0.000414
+      }
+    }
+  ]
+}

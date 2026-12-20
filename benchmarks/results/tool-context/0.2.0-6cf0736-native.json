@@ -1,0 +1,188 @@
+{
+  "schema_version": 3,
+  "benchmark": {
+    "id": "tool-context",
+    "group": "工具调用",
+    "title": "工具定义占多少上下文",
+    "task_source": "synthetic",
+    "task_count": 8
+  },
+  "runtime": {
+    "agent": "pico",
+    "pico_version": "0.2.0",
+    "commit": "6cf0736f417924af8d762dd315d83a593b189487",
+    "dirty": false,
+    "provider": null,
+    "model": null,
+    "tool_protocol": "native"
+  },
+  "reproducibility": {
+    "command": "uv run python scripts/run_tool_scaling.py --provider deepseek --model deepseek-flash --tool-protocol native --repeat 3 --context-only",
+    "date": "2026-11-21T14:17:34+00:00",
+    "repeat": 1,
+    "machine": {
+      "os": "Darwin",
+      "os_release": "25.4.0",
+      "arch": "arm64",
+      "python": "3.14.6",
+      "cpu_count": 10
+    }
+  },
+  "cost": null,
+  "headline": {
+    "metric": "tool_context_chars_reduction",
+    "value": 0.9395,
+    "detail": "300 external tools: 66559 -> 4024 chars"
+  },
+  "summary": {
+    "rows": [
+      {
+        "mode": "all",
+        "size": 5,
+        "visible_tools": 12,
+        "prefix_chars": 1450,
+        "tool_definition_chars": 2938,
+        "total_chars": 4388,
+        "prefix_over_budget": false
+      },
+      {
+        "mode": "all",
+        "size": 50,
+        "visible_tools": 57,
+        "prefix_chars": 1450,
+        "tool_definition_chars": 12274,
+        "total_chars": 13724,
+        "prefix_over_budget": false
+      },
+      {
+        "mode": "all",
+        "size": 150,
+        "visible_tools": 157,
+        "prefix_chars": 1450,
+        "tool_definition_chars": 33184,
+        "total_chars": 34634,
+        "prefix_over_budget": false
+      },
+      {
+        "mode": "all",
+        "size": 300,
+        "visible_tools": 307,
+        "prefix_chars": 1450,
+        "tool_definition_chars": 65109,
+        "total_chars": 66559,
+        "prefix_over_budget": false
+      },
+      {
+        "mode": "deferred",
+        "size": 5,
+        "visible_tools": 8,
+        "prefix_chars": 1616,
+        "tool_definition_chars": 2147,
+        "total_chars": 3763,
+        "prefix_over_budget": false
+      },
+      {
+        "mode": "deferred",
+        "size": 50,
+        "visible_tools": 8,
+        "prefix_chars": 1852,
+        "tool_definition_chars": 2147,
+        "total_chars": 3999,
+        "prefix_over_budget": false
+      },
+      {
+        "mode": "deferred",
+        "size": 150,
+        "visible_tools": 8,
+        "prefix_chars": 1852,
+        "tool_definition_chars": 2147,
+        "total_chars": 3999,
+        "prefix_over_budget": false
+      },
+      {
+        "mode": "deferred",
+        "size": 300,
+        "visible_tools": 8,
+        "prefix_chars": 1877,
+        "tool_definition_chars": 2147,
+        "total_chars": 4024,
+        "prefix_over_budget": false
+      }
+    ]
+  },
+  "rows": [
+    {
+      "mode": "all",
+      "size": 5,
+      "visible_tools": 12,
+      "prefix_chars": 1450,
+      "tool_definition_chars": 2938,
+      "total_chars": 4388,
+      "prefix_over_budget": false
+    },
+    {
+      "mode": "all",
+      "size": 50,
+      "visible_tools": 57,
+      "prefix_chars": 1450,
+      "tool_definition_chars": 12274,
+      "total_chars": 13724,
+      "prefix_over_budget": false
+    },
+    {
+      "mode": "all",
+      "size": 150,
+      "visible_tools": 157,
+      "prefix_chars": 1450,
+      "tool_definition_chars": 33184,
+      "total_chars": 34634,
+      "prefix_over_budget": false
+    },
+    {
+      "mode": "all",
+      "size": 300,
+      "visible_tools": 307,
+      "prefix_chars": 1450,
+      "tool_definition_chars": 65109,
+      "total_chars": 66559,
+      "prefix_over_budget": false
+    },
+    {
+      "mode": "deferred",
+      "size": 5,
+      "visible_tools": 8,
+      "prefix_chars": 1616,
+      "tool_definition_chars": 2147,
+      "total_chars": 3763,
+      "prefix_over_budget": false
+    },
+    {
+      "mode": "deferred",
+      "size": 50,
+      "visible_tools": 8,
+      "prefix_chars": 1852,
+      "tool_definition_chars": 2147,
+      "total_chars": 3999,
+      "prefix_over_budget": false
+    },
+    {
+      "mode": "deferred",
+      "size": 150,
+      "visible_tools": 8,
+      "prefix_chars": 1852,
+      "tool_definition_chars": 2147,
+      "total_chars": 3999,
+      "prefix_over_budget": false
+    },
+    {
+      "mode": "deferred",
+      "size": 300,
+      "visible_tools": 8,
+      "prefix_chars": 1877,
+      "tool_definition_chars": 2147,
+      "total_chars": 4024,
+      "prefix_over_budget": false
+    }
+  ],
+  "deterministic": true
+}

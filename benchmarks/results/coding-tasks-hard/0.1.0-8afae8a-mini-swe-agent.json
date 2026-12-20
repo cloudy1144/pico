@@ -1,0 +1,481 @@
+{
+  "schema_version": 3,
+  "benchmark": {
+    "id": "coding-tasks-hard",
+    "group": "能不能把活干完",
+    "title": "8 道多文件任务",
+    "task_source": "fixture",
+    "task_set": "benchmarks/hard_tasks.json",
+    "task_set_sha256": "4f806c12a63b3f7b515d901ed50ed14e5b0da9b198eb9a70933ef77197cedae8",
+    "task_count": 8
+  },
+  "runtime": {
+    "agent": "mini-swe-agent",
+    "pico_version": "0.1.0",
+    "commit": "8afae8ae809222f3ee79d62ba54c9b04294227f7",
+    "dirty": false,
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "model_version": "DeepSeek-V4.1-Flash-1017",
+    "thinking": false,
+    "baseline": {
+      "agent": "mini-swe-agent",
+      "version": "2.4.5",
+      "environment": "docker python:3.12-slim"
+    },
+    "response_models": [
+      "deepseek-flash"
+    ]
+  },
+  "reproducibility": {
+    "command": "uv run --python 3.12 --project ~/code/mini-swe-agent --with fastapi --with orjson python scripts/run_mini_baseline.py --benchmark benchmarks/hard_tasks.json --model deepseek-flash --repeat 3",
+    "date": "2026-11-21T04:04:01+00:00",
+    "repeat": 3,
+    "machine": {
+      "os": "Darwin",
+      "os_release": "25.4.0",
+      "arch": "arm64",
+      "python": "3.12.13",
+      "cpu_count": 10
+    }
+  },
+  "cost": {
+    "model_calls": 156,
+    "calls_without_usage": 0,
+    "peak_calls": 0,
+    "input_tokens": 339543,
+    "cached_tokens": 287744,
+    "output_tokens": 25109,
+    "cost_usd": 0.023698,
+    "price_source": "https://api-docs.deepseek.com/quick_start/pricing (checked 2026-11-21)",
+    "response_models": [
+      "deepseek-flash"
+    ]
+  },
+  "headline": {
+    "metric": "pass@1",
+    "value": 0.9167,
+    "detail": "22/24 runs passed"
+  },
+  "summary": {
+    "runs": 24,
+    "passed": 22,
+    "pass_at_1": 0.9167,
+    "cost_usd": 0.023699,
+    "cost_per_passed_run_usd": 0.001077,
+    "avg_model_calls": 6.5,
+    "failure_attributions": {
+      "format_error_loop": 2
+    }
+  },
+  "rows": [
+    {
+      "id": "cache_invalidation",
+      "category": "bugfix-multi-file",
+      "repeat": 0,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 10.9,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 12869,
+        "cached_tokens": 10240,
+        "output_tokens": 995,
+        "cost_usd": 0.001022
+      }
+    },
+    {
+      "id": "invoice_rounding",
+      "category": "bugfix-multi-file",
+      "repeat": 0,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 11.5,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 12975,
+        "cached_tokens": 10240,
+        "output_tokens": 1167,
+        "cost_usd": 0.001141
+      }
+    },
+    {
+      "id": "cli_verbose_flag",
+      "category": "feature-multi-file",
+      "repeat": 0,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 11.8,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 2 tests in 0.004s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 11552,
+        "cached_tokens": 9088,
+        "output_tokens": 783,
+        "cost_usd": 0.000867
+      }
+    },
+    {
+      "id": "rename_across_package",
+      "category": "refactor",
+      "repeat": 0,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 8,
+      "seconds": 14.3,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 19938,
+        "cached_tokens": 16768,
+        "output_tokens": 1257,
+        "cost_usd": 0.00128
+      }
+    },
+    {
+      "id": "mixed_timezones",
+      "category": "bugfix",
+      "repeat": 0,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 11.1,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 11332,
+        "cached_tokens": 9088,
+        "output_tokens": 978,
+        "cost_usd": 0.000951
+      }
+    },
+    {
+      "id": "implement_retry",
+      "category": "feature",
+      "repeat": 0,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 4,
+      "seconds": 8.1,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 6555,
+        "cached_tokens": 4608,
+        "output_tokens": 634,
+        "cost_usd": 0.000686
+      }
+    },
+    {
+      "id": "deep_config_merge",
+      "category": "bugfix",
+      "repeat": 0,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 10.1,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 12123,
+        "cached_tokens": 9600,
+        "output_tokens": 769,
+        "cost_usd": 0.000869
+      }
+    },
+    {
+      "id": "fix_from_ci_log",
+      "category": "debug-from-log",
+      "repeat": 0,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 7,
+      "seconds": 15.1,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 15213,
+        "cached_tokens": 12672,
+        "output_tokens": 1293,
+        "cost_usd": 0.001195
+      }
+    },
+    {
+      "id": "cache_invalidation",
+      "category": "bugfix-multi-file",
+      "repeat": 1,
+      "passed": false,
+      "failure_attribution": "format_error_loop",
+      "exit_status": "RepeatedFormatError",
+      "model_calls": 10,
+      "seconds": 23.3,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 28858,
+        "cached_tokens": 26112,
+        "output_tokens": 1842,
+        "cost_usd": 0.001595
+      }
+    },
+    {
+      "id": "invoice_rounding",
+      "category": "bugfix-multi-file",
+      "repeat": 1,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 7,
+      "seconds": 19.1,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 17163,
+        "cached_tokens": 14592,
+        "output_tokens": 1321,
+        "cost_usd": 0.001222
+      }
+    },
+    {
+      "id": "cli_verbose_flag",
+      "category": "feature-multi-file",
+      "repeat": 1,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 4,
+      "seconds": 10.1,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 2 tests in 0.009s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 6379,
+        "cached_tokens": 5120,
+        "output_tokens": 459,
+        "cost_usd": 0.00048
+      }
+    },
+    {
+      "id": "rename_across_package",
+      "category": "refactor",
+      "repeat": 1,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 11,
+      "seconds": 20.5,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 25946,
+        "cached_tokens": 23296,
+        "output_tokens": 1318,
+        "cost_usd": 0.001258
+      }
+    },
+    {
+      "id": "mixed_timezones",
+      "category": "bugfix",
+      "repeat": 1,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 5,
+      "seconds": 11.7,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 9058,
+        "cached_tokens": 7680,
+        "output_tokens": 808,
+        "cost_usd": 0.000715
+      }
+    },
+    {
+      "id": "implement_retry",
+      "category": "feature",
+      "repeat": 1,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 10.7,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 11544,
+        "cached_tokens": 9856,
+        "output_tokens": 778,
+        "cost_usd": 0.00075
+      }
+    },
+    {
+      "id": "deep_config_merge",
+      "category": "bugfix",
+      "repeat": 1,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 14.7,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 12644,
+        "cached_tokens": 10880,
+        "output_tokens": 1152,
+        "cost_usd": 0.000988
+      }
+    },
+    {
+      "id": "fix_from_ci_log",
+      "category": "debug-from-log",
+      "repeat": 1,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 7,
+      "seconds": 16.8,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 16991,
+        "cached_tokens": 14720,
+        "output_tokens": 1333,
+        "cost_usd": 0.001185
+      }
+    },
+    {
+      "id": "cache_invalidation",
+      "category": "bugfix-multi-file",
+      "repeat": 2,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 14.1,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 13468,
+        "cached_tokens": 11392,
+        "output_tokens": 1049,
+        "cost_usd": 0.000975
+      }
+    },
+    {
+      "id": "invoice_rounding",
+      "category": "bugfix-multi-file",
+      "repeat": 2,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 5,
+      "seconds": 8.5,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 8543,
+        "cached_tokens": 7296,
+        "output_tokens": 663,
+        "cost_usd": 0.000607
+      }
+    },
+    {
+      "id": "cli_verbose_flag",
+      "category": "feature-multi-file",
+      "repeat": 2,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 8,
+      "seconds": 16.6,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 2 tests in 0.005s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 18119,
+        "cached_tokens": 15744,
+        "output_tokens": 1178,
+        "cost_usd": 0.00111
+      }
+    },
+    {
+      "id": "rename_across_package",
+      "category": "refactor",
+      "repeat": 2,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 10.6,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 12086,
+        "cached_tokens": 10240,
+        "output_tokens": 756,
+        "cost_usd": 0.000761
+      }
+    },
+    {
+      "id": "mixed_timezones",
+      "category": "bugfix",
+      "repeat": 2,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 10.5,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 11748,
+        "cached_tokens": 9856,
+        "output_tokens": 1034,
+        "cost_usd": 0.000934
+      }
+    },
+    {
+      "id": "implement_retry",
+      "category": "feature",
+      "repeat": 2,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 5,
+      "seconds": 9.2,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 9395,
+        "cached_tokens": 7808,
+        "output_tokens": 841,
+        "cost_usd": 0.000766
+      }
+    },
+    {
+      "id": "deep_config_merge",
+      "category": "bugfix",
+      "repeat": 2,
+      "passed": true,
+      "failure_attribution": null,
+      "exit_status": "Submitted",
+      "model_calls": 6,
+      "seconds": 11.0,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 11677,
+        "cached_tokens": 9984,
+        "output_tokens": 1034,
+        "cost_usd": 0.000904
+      }
+    },
+    {
+      "id": "fix_from_ci_log",
+      "category": "debug-from-log",
+      "repeat": 2,
+      "passed": false,
+      "failure_attribution": "format_error_loop",
+      "exit_status": "RepeatedFormatError",
+      "model_calls": 9,
+      "seconds": 16.9,
+      "verifier_stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "metrics": {
+        "input_tokens": 23367,
+        "cached_tokens": 20864,
+        "output_tokens": 1667,
+        "cost_usd": 0.001438
+      }
+    }
+  ]
+}

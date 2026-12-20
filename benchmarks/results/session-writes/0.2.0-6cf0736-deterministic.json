@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "benchmark": {
+    "id": "session-writes",
+    "group": "设计有没有用",
+    "title": "长会话写了多少盘",
+    "task_source": "synthetic",
+    "task_count": 3
+  },
+  "runtime": {
+    "agent": "pico",
+    "pico_version": "0.2.0",
+    "commit": "6cf0736f417924af8d762dd315d83a593b189487",
+    "dirty": false,
+    "provider": null,
+    "model": "scripted"
+  },
+  "reproducibility": {
+    "command": "uv run python scripts/run_recovery_and_writes.py ",
+    "date": "2026-11-21T13:43:30+00:00",
+    "repeat": 1,
+    "machine": {
+      "os": "Darwin",
+      "os_release": "25.4.0",
+      "arch": "arm64",
+      "python": "3.14.6",
+      "cpu_count": 10
+    }
+  },
+  "cost": null,
+  "headline": {
+    "metric": "session_bytes_written",
+    "value": 4113497,
+    "detail": "50 steps: 4.11 MB over 104 saves, 8 checkpoints kept"
+  },
+  "summary": [
+    {
+      "steps": 10,
+      "saves": 24,
+      "bytes": 423689,
+      "final_session_bytes": 34275,
+      "checkpoints_kept": 8
+    },
+    {
+      "steps": 25,
+      "saves": 54,
+      "bytes": 1644347,
+      "final_session_bytes": 43631,
+      "checkpoints_kept": 8
+    },
+    {
+      "steps": 50,
+      "saves": 104,
+      "bytes": 4113497,
+      "final_session_bytes": 54131,
+      "checkpoints_kept": 8
+    }
+  ],
+  "rows": [],
+  "deterministic": true
+}
